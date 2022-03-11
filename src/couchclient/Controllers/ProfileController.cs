@@ -49,7 +49,6 @@ namespace couchclient.Controllers
             try
             {
                 var bucket = await _bucketProvider.GetBucketAsync(_couchbaseConfig.BucketName);
-
 		        var scope = bucket.Scope(_couchbaseConfig.ScopeName);
                 var collection = scope.Collection(_couchbaseConfig.CollectionName); 
 		        var result = await collection.GetAsync(id.ToString());
@@ -156,7 +155,7 @@ namespace couchclient.Controllers
             try
             {
                 var cluster = await _clusterProvider.GetClusterAsync();
-                var query = $"SELECT p.* FROM  {_couchbaseConfig.BucketName}.{_couchbaseConfig.ScopeName}.{_couchbaseConfig.CollectionName} p WHERE lower(p.firstName) LIKE '%{request.Search.ToLower()}%' OR lower(p.lastName) LIKE '%{request.Search.ToLower()}%' LIMIT {request.Limit} OFFSET {request.Skip}";
+                var query = $"SELECT p.* FROM  {_couchbaseConfig.BucketName}.{_couchbaseConfig.ScopeName}.{_couchbaseConfig.CollectionName} p WHERE __T == 'up' AND lower(p.firstName) LIKE '%{request.Search.ToLower()}%' OR lower(p.lastName) LIKE '%{request.Search.ToLower()}%' LIMIT {request.Limit} OFFSET {request.Skip}";
 
                 var results = await cluster.QueryAsync<Profile>(query);
                 var items = await results.Rows.ToListAsync<Profile>();
