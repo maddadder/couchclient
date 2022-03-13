@@ -27,6 +27,8 @@ namespace couchclient.Models
             {
                 _password = BCrypt.Net.BCrypt.Hash[REDACTED-kv_secret](value);
             }
-         }
+        }
+        public DateTime Created { get;set; }
+        public DateTime Modified { get;set; }
     }
 }
