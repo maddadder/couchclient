@@ -12,9 +12,11 @@ namespace couchclient.Models
         public string FirstName { get; set; }
         [Required]
         public string LastName { get; set; }
-        [Required]
         [EmailAddress]
         public string Email { get; set; }
+        [Required]
+        [EmailAddress]
+        public string PreferredUsername { get; set; }
         [Required]
         public string [REDACTED-kv_secret] {get;set;}
         public DateTime Created { get;set; }
