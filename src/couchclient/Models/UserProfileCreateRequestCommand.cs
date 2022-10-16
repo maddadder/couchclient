@@ -16,7 +16,7 @@ namespace couchclient.Models
         public string PreferredUsername { get; set; }
         [Required]
         public string [REDACTED-kv_secret] { get; set; }
-
+        public bool ReceiveEmailNotificationFromSms { get; set; }
         public NewUserProfile GetProfile()
         {
             return new NewUserProfile
@@ -27,7 +27,8 @@ namespace couchclient.Models
                 LastName = this.LastName,
                 Email = this.Email,
                 PreferredUsername = this.PreferredUsername,
-                [REDACTED-kv_secret]
+                [REDACTED-kv_secret],
+                ReceiveEmailNotificationFromSms = this.ReceiveEmailNotificationFromSms
             };
         }
     }
